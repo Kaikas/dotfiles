@@ -1,0 +1,8 @@
+# Wird von zsh bei JEDEM Start gesourct (interaktiv, non-interaktiv, SSH).
+# Damit Tools wie vibe, uv, etc. auch in `ssh host 'cmd'` im PATH sind.
+if [[ -d "$HOME/.local/bin" ]]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+if [[ -d "$HOME/.cargo/bin" ]]; then
+  export PATH="$HOME/.cargo/bin:$PATH"
+fi
