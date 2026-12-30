@@ -1,0 +1,22 @@
+# Profil: desktop-server-tools
+root = /home/kaikas/Tools
+root = ssh://kaikas@62.83.199.201//home/kaikas/Tools
+servercmd = /home/kaikas/unison-pkg/root/usr/bin/unison
+
+auto = true
+batch = true
+prefer = newer
+fastcheck = true
+# Keepalives tear a dead connection down after ~60s instead of letting the run
+# hang forever -- a hung run is what leaves a stale lock behind.
+sshargs = -C -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4
+log = true
+logfile = /home/kaikas/.unison/unison-tools.log
+
+# Machine-local Python venvs are built per machine (cartridge's were rebuilt
+# with uv on 30.12.2026 after the Ubuntu upgrade removed system python) and
+# never sync -- without them this profile is ~2G across ~21k files.
+ignore = Name .venv
+ignore = Name venv
+ignore = Regex .*\.broken-[0-9]+.*
+ignore = Name __pycache__

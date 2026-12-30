@@ -12,17 +12,35 @@
 # the work-laptop-only parts (lock.sh, xss-lock, xrdb, displays.sh, hotplug,
 # $alt bindings) behind {{ "{{ if ne $host \"nyx\" }}" }} inside the template.
 
-# The Live sync (cartridge's ~/Live, mostly running-container state) and the
-# scratch sync (~/scratch) are only meaningful on nyx -- the other syncs are
-# nyx-specific too but predate this gating. (The claude sync was renamed to
-# the scratch sync on 30.12.2026: ~/Claude became ~/scratch.)
+# All unison syncs are initiated from nyx (the desktop-server-* profiles point
+# from nyx to cartridge); on any other host they would sync the machine with
+# itself, so none of the sync machinery is rolled out there. (The claude sync
+# was renamed to the scratch sync on 30.12.2026: ~/Claude became ~/scratch.)
 {{ if ne .chezmoi.hostname "nyx" }}
+.unison/desktop-server.prf
+.unison/desktop-server-audio.prf
 .unison/desktop-server-live.prf
+.unison/desktop-server-pictures.prf
+.unison/desktop-server-projects.prf
+.unison/desktop-server-scratch.prf
+.unison/desktop-server-tools.prf
+.config/systemd/user/unison-documents.service
+.config/systemd/user/unison-documents.timer
+.config/systemd/user/unison-audio.service
+.config/systemd/user/unison-audio.timer
 .config/systemd/user/unison-live.service
 .config/systemd/user/unison-live.timer
-.unison/desktop-server-scratch.prf
+.config/systemd/user/unison-pictures.service
+.config/systemd/user/unison-pictures.timer
+.config/systemd/user/unison-projects.service
+.config/systemd/user/unison-projects.timer
 .config/systemd/user/unison-scratch.service
 .config/systemd/user/unison-scratch.timer
+.config/systemd/user/unison-tools.service
+.config/systemd/user/unison-tools.timer
+.config/systemd/user/unison-health.service
+.config/systemd/user/unison-health.timer
+.config/systemd/user/unison-notify-failure@.service
 {{ end }}
 
 # The Sonos speakers sit in the home network, so only nyx can reach them.
