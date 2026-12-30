@@ -14,8 +14,8 @@
 
 # The Live sync (cartridge's ~/Live, mostly running-container state) and the
 # scratch sync (~/scratch) are only meaningful on nyx -- the other syncs are
-# nyx-specific too but predate this gating. (The claude sync was removed from
-# the source on 30.12.2026 with the Claude-Ablösung.)
+# nyx-specific too but predate this gating. (The claude sync was renamed to
+# the scratch sync on 30.12.2026: ~/Claude became ~/scratch.)
 {{ if ne .chezmoi.hostname "nyx" }}
 .unison/desktop-server-live.prf
 .config/systemd/user/unison-live.service
