@@ -174,32 +174,6 @@ alias lock="i3lock"
 alias sound="vim $HOME/.config/pipewire/pipewire-pulse.conf.d/90-app-volumes.conf"
 alias sound-apply="systemctl --user restart pipewire-pulse.socket && systemctl --user restart pipewire-pulse.service"
 
-{{- if not .workLaptop }}
-# Claude Code: zwei Konfigurationen — privat (~/.claude) und arbeit (~/.claude-arbeit)
-# Nur auf Nicht-Work-Laptop-Maschinen (z. B. Home-Desktop); der Work-Laptop hat nur ~/.claude.
-alias claude-privat='command claude'
-alias claude-arbeit='CLAUDE_CONFIG_DIR=$HOME/.claude-arbeit command claude'
-alias claude-arbeit2='CLAUDE_CONFIG_DIR=$HOME/.claude-arbeit2 command claude'
-
-# `claude` fragt, welche Config genutzt werden soll (verhindert Verwechslungen).
-# Direkt ohne Nachfrage: `claude-privat`, `claude-arbeit` bzw. `claude-arbeit2`.
-claude() {
-  print -P "%F{yellow}Welches Claude soll gestartet werden?%f"
-  print "  1) privat  (~/.claude)"
-  print "  2) arbeit  (~/.claude-arbeit)"
-  print "  3) arbeit2 (~/.claude-arbeit2)"
-  local choice
-  read "choice?Auswahl: "
-  case "$choice" in
-    1) command claude "$@" ;;
-    2) CLAUDE_CONFIG_DIR=$HOME/.claude-arbeit command claude "$@" ;;
-    3) CLAUDE_CONFIG_DIR=$HOME/.claude-arbeit2 command claude "$@" ;;
-    *) print "Abgebrochen."; return 1 ;;
-  esac
-}
-{{- end }}
-
-
 ########################################
 # 11. SSH Aliases 
 ########################################
@@ -224,6 +198,7 @@ alias desdemona="ssh -p 4243 eltakoadmin@desdemona.eltako.de"
 alias actions_runner="ssh -Y actions_runner@10.2.1.93"
 alias qs-prodserver="ssh eltakoadmin@192.168.115.157 -p 4243"
 alias updateserver="ssh eltako-admin@10.194.24.10"
+alias Cartridge="ssh 62.83.199.201"
 alias Console="ssh 62.83.199.201"
 
 alias nyx="ssh 192.168.178.3"
