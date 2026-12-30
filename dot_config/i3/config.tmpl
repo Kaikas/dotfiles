@@ -199,7 +199,11 @@ bindsym $super+r mode "resize"
 # 13. Borders
 ########################################
 for_window [class=".*"] border pixel 0
+{{- if eq $host "nyx" }}
+for_window [class="kitty"] border pixel 2
+{{- else }}
 for_window [class="kitty"] border pixel 1
+{{- end }}
 bindsym $super+u border none
 bindsym $super+y border pixel 1
 bindsym $super+n border normal
@@ -210,7 +214,11 @@ bindsym $super+n border normal
 gaps inner 0
 gaps outer 0
 smart_gaps on
+{{- if eq $host "nyx" }}
+# Keep smart_borders disabled so kitty's 2px frame stays visible with one window.
+{{- else }}
 smart_borders on
+{{- end }}
 
 ########################################
 # 15. System mode
@@ -251,6 +259,7 @@ exec --no-startup-id dunst
 # monitor that is still disabled at that point ends up without a bar.
 exec_always --no-startup-id ~/.screenlayout/default.sh
 exec_always --no-startup-id ~/.config/polybar/launch.sh
+exec --no-startup-id picom --config $HOME/.config/picom/picom.conf --daemon
 
 # Placeholders so the apps below swallow into their fixed spot regardless of
 # launch order. Must run before those execs so the placeholders exist first.
@@ -368,9 +377,16 @@ assign [title="Jarvis"] workspace number 5
 ########################################
 # 21. Colors
 ########################################
+{{- if eq $host "nyx" }}
+client.focused          #4caf50 #285577 #ffffff #2e9ef4 #4caf50
+client.focused_inactive #43a047 #5f676a #ffffff #484e50 #43a047
+client.unfocused        #3d8b40 #222222 #888888 #292d2e #3d8b40
+client.urgent           #4caf50 #900000 #ffffff #900000 #4caf50
+{{- else }}
 client.focused          #4c7899 #285577 #ffffff #2e9ef4 #285577
 client.focused_inactive #333333 #5f676a #ffffff #484e50 #5f676a
 client.unfocused        #333333 #222222 #888888 #292d2e #222222
 client.urgent           #2f343a #900000 #ffffff #900000 #900000
+{{- end }}
 client.placeholder      #000000 #0c0c0c #ffffff #000000 #0c0c0c
 

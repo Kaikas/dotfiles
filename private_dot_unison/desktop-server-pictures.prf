@@ -1,6 +1,7 @@
 # Profil: desktop-server-pictures
 root = /home/kaikas/Pictures
-root = ssh://kaikas@sw-gaming.org//home/kaikas/Pictures
+root = ssh://kaikas@62.83.199.201//home/kaikas/Pictures
+servercmd = /home/kaikas/unison-pkg/root/usr/bin/unison
 
 auto = true
 batch = true

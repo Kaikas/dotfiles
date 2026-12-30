@@ -1,6 +1,7 @@
 # Profil: desktop-server-projects
 root = /home/kaikas/Projects
-root = ssh://kaikas@sw-gaming.org//home/kaikas/Projects
+root = ssh://kaikas@62.83.199.201//home/kaikas/Projects
+servercmd = /home/kaikas/unison-pkg/root/usr/bin/unison
 
 auto = true
 batch = true
@@ -17,4 +18,10 @@ logfile = /home/kaikas/.unison/unison-projects.log
 ignore = Name build
 ignore = Name .gradle
 # lokales Server-Token, s. voice-assistant-worktrees/wear/wear/local.properties
-ignore = Path voice-assistant-worktrees/wear/wear/local.properties
+ignore = Path jarvis-worktrees/wear/wear/local.properties
+# git-lfs Temp-Dateien: nie gebraucht auf der Gegenseite. Am 2026-10-09 hat
+# git-lfs 3.8.0 hier ~61k leere Dateien hinterlassen und den Sync geflutet.
+ignore = Regex .*/\.git/lfs/tmp
+
+# Defekte venvs nicht syncen (30.12.2026), s. tools-Profil.
+ignore = Regex .*\.broken-[0-9]+.*

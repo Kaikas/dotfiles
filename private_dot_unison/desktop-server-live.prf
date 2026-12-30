@@ -1,6 +1,7 @@
 # Profil: desktop-server-live
 root = /home/kaikas/Live
-root = ssh://kaikas@sw-gaming.org//home/kaikas/Live
+root = ssh://kaikas@62.83.199.201//home/kaikas/Live
+servercmd = /home/kaikas/unison-pkg/root/usr/bin/unison
 
 # Both are large, host-only state (Docker volumes, self-hosted Actions runner
 # work dirs) that has no business round-tripping to the desktop.
@@ -10,6 +11,7 @@ ignore = Path github-actions
 # cannot even read them, so every run reported permission-denied skips here.
 ignore = Path docker-projects/solarwake/database
 ignore = Path docker-projects/trilium/trilium-data
+ignore = Path docker-projects/searxng/searxng
 # Joplin server's live sqlite db -- written to by the running container
 # mid-sync, so the transfer keeps aborting with "modified during
 # synchronization".

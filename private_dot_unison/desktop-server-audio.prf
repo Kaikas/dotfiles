@@ -1,6 +1,7 @@
 # Profil: desktop-server-audio
 root = /home/kaikas/Audio
-root = ssh://kaikas@sw-gaming.org//home/kaikas/Audio
+root = ssh://kaikas@62.83.199.201//home/kaikas/Audio
+servercmd = /home/kaikas/unison-pkg/root/usr/bin/unison
 
 auto = true
 batch = true

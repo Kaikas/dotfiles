@@ -17,3 +17,7 @@ export XCURSOR_SIZE=32
 export _JAVA_OPTIONS="-Dsun.java2d.uiScale=2"
 {{- end }}
 xset -b
+{{ if eq $host "cartridge" }}
+. "$HOME/.local/bin/env"
+. "/home/kaikas/.deno/env"
+{{ end }}
