@@ -5,7 +5,7 @@
 {{- $c = "green" -}}
 {{- else if and (eq $distro "arch") (eq $host "nyx") -}}
 {{- $c = "cyan" -}}
-{{- else if and (eq $distro "ubuntu") (eq $host "button") -}}
+{{- else if and (eq $distro "ubuntu") (or (eq $host "button") (eq $host "cartridge")) -}}
 {{- $c = "blue" -}}
 {{- end -}}
 

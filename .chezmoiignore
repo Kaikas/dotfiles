@@ -12,16 +12,17 @@
 # the work-laptop-only parts (lock.sh, xss-lock, xrdb, displays.sh, hotplug,
 # $alt bindings) behind {{ "{{ if ne $host \"nyx\" }}" }} inside the template.
 
-# The Live sync (button's ~/Live, mostly running-container state) and the Claude
-# sync (button's ~/Claude, the agent entry point) are only meaningful on nyx --
-# the other syncs are nyx-specific too but predate this gating.
+# The Live sync (cartridge's ~/Live, mostly running-container state) and the
+# scratch sync (~/scratch) are only meaningful on nyx -- the other syncs are
+# nyx-specific too but predate this gating. (The claude sync was removed from
+# the source on 30.12.2026 with the Claude-Ablösung.)
 {{ if ne .chezmoi.hostname "nyx" }}
 .unison/desktop-server-live.prf
 .config/systemd/user/unison-live.service
 .config/systemd/user/unison-live.timer
-.unison/desktop-server-claude.prf
-.config/systemd/user/unison-claude.service
-.config/systemd/user/unison-claude.timer
+.unison/desktop-server-scratch.prf
+.config/systemd/user/unison-scratch.service
+.config/systemd/user/unison-scratch.timer
 {{ end }}
 
 # The Sonos speakers sit in the home network, so only nyx can reach them.

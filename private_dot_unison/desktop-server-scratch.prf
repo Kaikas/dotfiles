@@ -1,0 +1,14 @@
+# Profil: desktop-server-scratch
+root = /home/kaikas/scratch
+root = ssh://kaikas@62.83.199.201//home/kaikas/scratch
+servercmd = /home/kaikas/unison-pkg/root/usr/bin/unison
+
+auto = true
+batch = true
+prefer = newer
+fastcheck = true
+# Keepalives tear a dead connection down after ~60s instead of letting the run
+# hang forever -- a hung run is what leaves a stale lock behind.
+sshargs = -C -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4
+log = true
+logfile = /home/kaikas/.unison/unison-scratch.log
